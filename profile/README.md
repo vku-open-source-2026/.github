@@ -27,26 +27,9 @@
 
 Every product in the Synapse family obeys a strict **top-down contract** with zero database sharing or lateral service coupling:
 
-```text
-┌───────────────────────────────────┬───────────────────────────────────┐
-│  SynapseCity (Tier 3)             │  SynapseCitySOS (Tier 3)          │
-│  Urban infrastructure, GIS map,   │  Hazard feeds, live SSE alerts,   │
-│  IoT telemetry, citizen reports   │  AI EOP, dispatch, SITREP & AAR   │
-└─────────────────┬─────────────────┴─────────────────┬─────────────────┘
-                  │     @synapsedx/capabilities       │
-                  ▼                                   ▼
-┌───────────────────────────────────────────────────────────────────────┐
-│  SynapseDX (Tier 2 — Shared H-D-P-I Capability Layer & Workspace)     │
-│  Human · Data (NGSI-LD / PostGIS / OLAP) · Process (HITL) · AI / OCR  │
-└───────────────────────────────────┬───────────────────────────────────┘
-                                    │  @synapseone/sdk
-                                    ▼
-┌───────────────────────────────────────────────────────────────────────┐
-│  SynapseOne (Tier 1 — Headless Open PaaS)                             │
-│  Gateway · AWS-style IAM · Base · Faststore · Queue · Stream ·        │
-│  Warehouse · OCS (S3) · LDS · DAG Workflows · AI Inference            │
-└───────────────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="./assets/architecture-light.png" width="100%" alt="Synapse DX-OS 3-Tier Nested Architecture">
+</p>
 
 ## Repositories
 
