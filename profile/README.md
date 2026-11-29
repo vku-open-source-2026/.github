@@ -107,7 +107,10 @@ cp .env.example .env
 docker compose pull && docker compose up -d --no-build
 ```
 
-See each repository's README for tier-specific environment variables, source builds, and Android APK downloads.
+- **Tier 2 (`SynapseDX`)** connects to **Tier 1 (`SynapseOne`)**: configure `SYNAPSEONE_API_KEY` in `.env` (created in the SynapseOne Admin Console → **Keys**) and set `SYNAPSEONE_BASE_URL` (defaults to `https://api.synapseone.space`, or override with your self-hosted SynapseOne gateway URL).
+- **Tier 3 (`SynapseCity` & `SynapseCitySOS`)** connects to **Tier 2 (`SynapseDX`)**: configure `SYNAPSEDX_API_KEY` in `.env` and set `SYNAPSEDX_BASE_URL` (defaults to `https://synapsedx.sbs`, or override with your self-hosted SynapseDX gateway URL). To enable internal operational pages in the SynapseDX Workspace, import the repository's `plugins/*.plugin.json` bundles via `npm run plugins:import` or the Workspace Studio UI (`/admin/workspaces`), then publish and install them for your organization.
+
+See each repository's README for tier-specific environment variables, plugin import guides, source builds, and Android APK downloads.
 
 ## Open Source & Licensing
 
