@@ -25,10 +25,10 @@
 
 ## Three-Tier DX-OS Architecture
 
-Every product in the Synapse family obeys a strict **top-down contract** with zero database sharing or lateral service coupling:
+Every product in the Synapse family obeys a strict **top-down contract** (`Tier 3 → Tier 2 → Tier 1`) with zero database sharing or lateral service coupling. **SynapseOne (Tier 1)** acts as a unified dual-plane foundation—powering backend data/runtime primitives via `:8080` while publishing zero-inbound isolated Tier-2 and Tier-3 deployments over **SynapseDNS & Synapse Tunnel** (`WSS`):
 
 <p align="center">
-  <img src="./assets/architecture-light.png" width="100%" alt="Synapse DX-OS 3-Tier Nested Architecture">
+  <img src="./assets/architecture-light.png" width="100%" alt="Synapse DX-OS 3-Tier Isolated Architecture">
 </p>
 
 ## Repositories
