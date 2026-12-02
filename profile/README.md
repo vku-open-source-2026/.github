@@ -48,6 +48,16 @@ Every product in the Synapse family obeys a strict **top-down contract** (`Tier 
 | **Tier 3 · SynapseCity (`synapsecity.sbs/map`)** | **Tier 3 · SynapseCitySOS (`sos.synapsecity.sbs/map`)** |
 | [![SynapseCity](./assets/synapsecity-map-light.png)](https://synapsecity.sbs/map) | [![SynapseCitySOS](./assets/synapsecitysos-map-light.png)](https://sos.synapsecity.sbs/map) |
 
+## Live End-to-End Demos
+
+Real screen-capture workflows recorded `2026-12-02` against the live production deployments (click any GIF to open the full `1280×720` MP4):
+
+| Tier 1 · SynapseOne (CLI & Python SDK) | Tier 2 · SynapseDX (H-P-D-I, OCR, DAG & Studio) |
+| :---: | :---: |
+| [![SynapseOne CLI & Python SDK demo](https://raw.githubusercontent.com/vku-open-source-2026/SynapseOne/main/docs/demos/synapseone.gif)](https://github.com/vku-open-source-2026/SynapseOne/blob/main/docs/demos/synapseone.mp4) | [![SynapseDX H-P-D-I & LCDP Studio demo](https://raw.githubusercontent.com/vku-open-source-2026/SynapseDX/main/docs/demos/synapsedx.gif)](https://github.com/vku-open-source-2026/SynapseDX/blob/main/docs/demos/synapsedx.mp4) |
+| **Tier 3 · SynapseCity (Citizen ↔ Command Center)** | **Tier 3 · SynapseCitySOS (Hazards ↔ EOP & KTTV AI)** |
+| [![SynapseCity closed-loop demo](https://raw.githubusercontent.com/vku-open-source-2026/SynapseCity/main/docs/demos/synapsecity.gif)](https://github.com/vku-open-source-2026/SynapseCity/blob/main/docs/demos/synapsecity.mp4) | [![SynapseCitySOS emergency command demo](https://raw.githubusercontent.com/vku-open-source-2026/SynapseCitySOS/main/docs/demos/synapsecitysos.gif)](https://github.com/vku-open-source-2026/SynapseCitySOS/blob/main/docs/demos/synapsecitysos.mp4) |
+
 ## Quickstart (Try in 60 Seconds)
 
 Explore all three tiers directly against the live public deployments—no clone or API key required:
