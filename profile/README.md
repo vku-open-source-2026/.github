@@ -15,6 +15,9 @@
 <p align="center">
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0">
   <img src="https://img.shields.io/badge/open%20data-PDDL--1.0-brightgreen" alt="PDDL-1.0">
+  <img src="https://img.shields.io/badge/ETSI-NGSI--LD%20v1.9-0EA5E9" alt="ETSI NGSI-LD v1.9">
+  <img src="https://img.shields.io/badge/W3C-SOSA%20%2F%20SSN-14B8A6" alt="W3C SOSA / SSN">
+  <img src="https://img.shields.io/badge/OASIS-CAP%201.2-F97316" alt="OASIS CAP 1.2">
   <a href="https://synapseone.space"><img src="https://img.shields.io/badge/Tier%201-synapseone.space-0A72C4" alt="SynapseOne"></a>
   <a href="https://synapsedx.sbs"><img src="https://img.shields.io/badge/Tier%202-synapsedx.sbs-075985" alt="SynapseDX"></a>
   <a href="https://synapsecity.sbs"><img src="https://img.shields.io/badge/Tier%203-synapsecity.sbs-1D4ED8" alt="SynapseCity"></a>
@@ -25,7 +28,7 @@
 
 ## Three-Tier DX-OS Architecture
 
-Every product in the Synapse family obeys a strict **top-down contract** (`Tier 3 → Tier 2 → Tier 1`) with zero database sharing or lateral service coupling. **SynapseOne (Tier 1)** acts as a unified dual-plane foundation—powering backend data/runtime primitives via `:8080` while publishing zero-inbound isolated Tier-2 and Tier-3 deployments over **SynapseDNS & Synapse Tunnel** (`WSS`):
+Every product in the Synapse family obeys a strict **top-down contract** (`Tier 3 → Tier 2 → Tier 1`) with zero database sharing or lateral service coupling. **SynapseOne (Tier 1)** acts as a unified dual-plane foundation—powering backend data/runtime primitives via `:8080` while publishing zero-inbound isolated Tier-2 and Tier-3 deployments over **Synapse Tunnel** (`WSS`):
 
 <p align="center">
   <img src="./assets/architecture-light.png" width="100%" alt="Synapse DX-OS 3-Tier Isolated Architecture">
@@ -39,6 +42,17 @@ Every product in the Synapse family obeys a strict **top-down contract** (`Tier 
 | [**SynapseDX**](https://github.com/vku-open-source-2026/SynapseDX) | **Tier 2** | Reusable **H-D-P-I** capability contract, open-data catalog, HITL approvals & unified workspace | [synapsedx.sbs](https://synapsedx.sbs)<br>[synapsedx.sbs/workspace](https://synapsedx.sbs/workspace) | `@synapsedx/capabilities`<br>`synapsedx` (Rust)<br>GHCR images |
 | [**SynapseCity**](https://github.com/vku-open-source-2026/SynapseCity) | **Tier 3** | Urban infrastructure GIS registry, citizen incident reporting, IoT sensors & community GIS portal | [synapsecity.sbs](https://synapsecity.sbs)<br>[synapsecity.sbs/map](https://synapsecity.sbs/map) | GHCR images<br>Android APK + 4×3 Widget<br>PDDL-1.0 Open Data |
 | [**SynapseCitySOS**](https://github.com/vku-open-source-2026/SynapseCitySOS) | **Tier 3** | Emergency operations: VNDMS hazard feeds, SSE stream, AI EOP drafts, dispatch, SITREP & AAR | [sos.synapsecity.sbs](https://sos.synapsecity.sbs)<br>[sos.synapsecity.sbs/map](https://sos.synapsecity.sbs/map) | GHCR images<br>Android APK + 4×3 Widget |
+
+## Open Data & Interoperability Standards
+
+All Tier-3 public open-data reads and linked-data projections across **SynapseCity**, **SynapseCitySOS**, and Tier-1 **SynapseLDS** converge on open international standards rather than ad-hoc REST payloads:
+
+| Standard | Steward | Where Used | Concrete Implementation & Live Artifacts |
+| :--- | :--- | :--- | :--- |
+| **NGSI-LD v1.9** | **ETSI** | All Tier-3 open-data APIs (`City` & `SOS`) + Tier-1 `SynapseLDS` | Linked-data `@context`, `Property`, `GeoProperty`, and `Relationship` graphs for `CityAsset`, `CityIncident`, `HazardAlert`, `EmergencyEvent`, and `EmergencyShelter` (`options=keyValues`, spatial `georel` queries). |
+| **SOSA / SSN** | **W3C** | Urban IoT sensor & telemetry feeds (`SynapseCity`) | Semantic `sosa:Sensor` and `sosa:Observation` entities linking `sosa:madeBySensor`, `sosa:hasFeatureOfInterest`, `sosa:observedProperty`, `sosa:hasSimpleResult` (QUDT `unitCode`), and `sosa:resultTime` via [`sosa-context.jsonld`](https://synapsecity.sbs/v1/public/ngsi-ld/v1/sosa-context.jsonld). |
+| **CAP 1.2 (JSON)** | **OASIS** | Multi-source hazard alerting (`SynapseCitySOS`) | Structured CAP 1.2 JSON alert profile embedded in NGSI-LD `HazardAlert.capAlert` (`JsonProperty`) with schema validation ([`cap-alert.schema.json`](https://sos.synapsecity.sbs/v1/public/ngsi-ld/v1/cap-alert.schema.json)) and wire spec ([`CAP_NGSI_LD.md`](https://github.com/vku-open-source-2026/SynapseCitySOS/blob/main/docs/CAP_NGSI_LD.md)). |
+| **PDDL-1.0** | **ODC** | Self-published public open datasets | Clear separation: 100% **Apache-2.0** source code; self-published Tier-3 open datasets dedicated under **PDDL-1.0** (third-party NCHMF/VNDMS bulletins retain original source terms). |
 
 ## Live Platform Showcase
 
@@ -69,11 +83,12 @@ npx -y @synapseone/cli@latest --base https://api.synapseone.space --help
 # Tier 2 — List published open-data datasets from SynapseDX
 curl -s "https://synapsedx.sbs/v1/capabilities/datasets"
 
-# Tier 3 (City) — Query published urban infrastructure assets (PDDL-1.0)
-curl -s "https://synapsecity.sbs/v1/public/assets?limit=2"
+# Tier 3 (City) — Query urban assets & W3C SOSA IoT observations via ETSI NGSI-LD (PDDL-1.0)
+curl -sH "Accept: application/ld+json" "https://synapsecity.sbs/v1/public/ngsi-ld/v1/entities?type=CityAsset&limit=2&options=keyValues"
+curl -sH "Accept: application/ld+json" "https://synapsecity.sbs/v1/public/ngsi-ld/v1/entities?type=sosa:Observation&limit=1"
 
-# Tier 3 (SOS) — Fetch active disaster & weather hazard alerts
-curl -s "https://sos.synapsecity.sbs/v1/hazards/recent?hours=24"
+# Tier 3 (SOS) — Query active HazardAlert entities with embedded OASIS CAP 1.2 JSON profiles via NGSI-LD
+curl -sH "Accept: application/ld+json" "https://sos.synapsecity.sbs/v1/public/ngsi-ld/v1/entities?type=HazardAlert&limit=1"
 ```
 
 ## SDK Usage & Self-Hosting
@@ -108,5 +123,5 @@ See each repository's README for tier-specific environment variables, plugin imp
 ## Open Source & Licensing
 
 - **Source Code:** 100% [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) across all four repositories, with SPDX headers, `NOTICE`, and `THIRD-PARTY.md` inventories.
-- **Open Data:** Published urban datasets in `SynapseCity` are released under **PDDL-1.0** (Open Data Commons Public Domain Dedication and License).
+- **Open Data:** Self-published open datasets in `SynapseCity` and `SynapseCitySOS` are released under **PDDL-1.0** (Open Data Commons Public Domain Dedication and License), served over **ETSI NGSI-LD v1.9** with **W3C SOSA/SSN** and **OASIS CAP 1.2** profiles. Third-party bulletins (such as NCHMF and VNDMS) remain subject to their source terms.
 - **Issues & Contributions:** Open an issue or pull request in the target repository following its `CONTRIBUTING.md`.
