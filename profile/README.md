@@ -52,7 +52,14 @@ All Tier-3 public open-data reads and linked-data projections across **SynapseCi
 | **NGSI-LD v1.9** | **ETSI** | All Tier-3 open-data APIs (`City` & `SOS`) + Tier-1 `SynapseLDS` | Linked-data `@context`, `Property`, `GeoProperty`, and `Relationship` graphs for `CityAsset`, `CityIncident`, `HazardAlert`, `EmergencyEvent`, and `EmergencyShelter` (`options=keyValues`, spatial `georel` queries). |
 | **SOSA / SSN** | **W3C** | Urban IoT sensor & telemetry feeds (`SynapseCity`) | Semantic `sosa:Sensor` and `sosa:Observation` entities linking `sosa:madeBySensor`, `sosa:hasFeatureOfInterest`, `sosa:observedProperty`, `sosa:hasSimpleResult` (QUDT `unitCode`), and `sosa:resultTime` via [`sosa-context.jsonld`](https://synapsecity.sbs/v1/public/ngsi-ld/v1/sosa-context.jsonld). |
 | **CAP 1.2 (JSON)** | **OASIS** | Multi-source hazard alerting (`SynapseCitySOS`) | Structured CAP 1.2 JSON alert profile embedded in NGSI-LD `HazardAlert.capAlert` (`JsonProperty`) with schema validation ([`cap-alert.schema.json`](https://sos.synapsecity.sbs/v1/public/ngsi-ld/v1/cap-alert.schema.json)) and wire spec ([`CAP_NGSI_LD.md`](https://github.com/vku-open-source-2026/SynapseCitySOS/blob/main/docs/CAP_NGSI_LD.md)). |
+| **GeoJSON** | **IETF** | Geographic data (`SynapseCity` and `SynapseCitySOS`) | Encodes asset locations and hazard geometry for geospatial exchange. See [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946). |
 | **PDDL-1.0** | **ODC** | Self-published public open datasets | Clear separation: 100% **Apache-2.0** source code; self-published Tier-3 open datasets dedicated under **PDDL-1.0** (third-party NCHMF/VNDMS bulletins retain original source terms). |
+
+### Standards, schemas, and constraints
+
+A **data standard** defines shared rules for exchanging or interpreting data. A **project schema** defines the fields, types, and required values of a specific record. A **constraint** is a rule enforced when data is validated or an action is executed. For example, CAP defines an alert exchange format, while SOS validates its JSON representation against the published `cap-alert.schema.json`.
+
+See the repository-specific documentation for [SynapseOne](https://github.com/vku-open-source-2026/SynapseOne/blob/main/README.md#data-standards-and-schema-constraints), [SynapseDX](https://github.com/vku-open-source-2026/SynapseDX/blob/main/README.md#data-standards-and-schema-constraints), [SynapseCity](https://github.com/vku-open-source-2026/SynapseCity/blob/main/README.md#data-standards-and-schema-constraints), and [SynapseCitySOS](https://github.com/vku-open-source-2026/SynapseCitySOS/blob/main/README.md#data-standards-and-schema-constraints).
 
 ## Live Platform Showcase
 
